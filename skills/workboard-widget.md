@@ -39,6 +39,7 @@ Sizes are grid cells of a four-column board. The body area is roughly, with the 
 | `l` | 2 × 2 | 500 × 300 px |
 | `w` | 4 × 1 | 1040 × 110 px |
 | `bar` | 4 × ½, frameless | 1040 × 70 px |
+| `8x4` | 8 × 4 | 1040 × 700 px |
 
 Widths shrink with the window. Lay out fluidly (flex, grid, `min-width: 0`, ellipsis) and branch on `workboard.size` for denser or sparser layouts. Without the title bar there are about 34 px more. Content taller than the card scrolls; design so the important part fits.
 
