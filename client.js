@@ -52,7 +52,7 @@ window.__ModuleLoader__.load({
     const MAX_PINNED = 20;
     const MAX_APPS = 32;
     // 尺寸档位：[列, 行]，行单位 80px；「横栏」半高，其余行数成对。
-    const SIZES = {bar: [4, 1], s: [1, 2], m: [2, 2], t: [1, 4], l: [2, 4], w: [4, 2]};
+    const SIZES = {bar: [8, 1], s: [2, 2], m: [4, 2], t: [2, 4], l: [4, 4], w: [8, 2], '8x4': [8, 8]};
     // 组件库分类；未声明或不在表内的归入 plugin。
     const CATEGORIES = ['daily', 'agent', 'news', 'tools', 'dev', 'mine', 'plugin'];
 
@@ -76,7 +76,7 @@ window.__ModuleLoader__.load({
       intro: '点这里编辑看板：添加 widget、拖动排序、调整尺寸', introOk: '知道了',
       searchWidget: '搜索 widget', cat_all: '全部', cat_daily: '日常', cat_agent: 'DeepSeek', cat_news: '资讯', cat_tools: '效率', cat_dev: '开发', cat_plugin: '插件',
       deleteBoard: '删除看板', confirmDelete: '确认删除', size: '尺寸', drag: '拖动排序',
-      size_bar: '横栏', size_s: '小 1×1', size_m: '中 2×1', size_t: '竖 1×2', size_l: '大 2×2', size_w: '通栏 4×1',
+      size_bar: '横栏', size_s: '小 1×1', size_m: '中 2×1', size_t: '竖 1×2', size_l: '大 2×2', size_w: '通栏 4×1', size_8x4: '超大 8×4',
       f_name: '称呼', f_location: '城市', f_unit: '温度单位', f_showWeather: '显示天气', f_showQuote: '显示格言', f_urls: 'ICS 订阅地址（每行一个）', f_weekStart: '每周开始于',
       celsius: '摄氏 °C', fahrenheit: '华氏 °F', monday: '周一', sunday: '周日', searchCity: '搜索城市', noResults: '没有找到', clear: '清除',
       quote: '格言', countdown: '倒数日', worldclock: '世界时钟', focus: '专注', links: '快捷链接', progress: '时间进度',
@@ -266,7 +266,7 @@ window.__ModuleLoader__.load({
       intro: 'Edit this board here: add widgets, drag to reorder, resize', introOk: 'Got it',
       searchWidget: 'Search widgets', cat_all: 'All', cat_daily: 'Daily', cat_agent: 'DeepSeek', cat_news: 'News', cat_tools: 'Productivity', cat_dev: 'Developer', cat_plugin: 'Plugins',
       deleteBoard: 'Delete board', confirmDelete: 'Confirm delete', size: 'Size', drag: 'Drag to reorder',
-      size_bar: 'Banner', size_s: 'Small 1×1', size_m: 'Medium 2×1', size_t: 'Tall 1×2', size_l: 'Large 2×2', size_w: 'Wide 4×1',
+      size_bar: 'Banner', size_s: 'Small 1×1', size_m: 'Medium 2×1', size_t: 'Tall 1×2', size_l: 'Large 2×2', size_w: 'Wide 4×1', size_8x4: 'Huge 8×4',
       f_name: 'Your name', f_location: 'City', f_unit: 'Temperature unit', f_showWeather: 'Show weather', f_showQuote: 'Show quote', f_urls: 'ICS subscription URLs, one per line', f_weekStart: 'Week starts on',
       celsius: 'Celsius °C', fahrenheit: 'Fahrenheit °F', monday: 'Monday', sunday: 'Sunday', searchCity: 'Search for a city', noResults: 'No matches', clear: 'Clear',
       quote: 'Quote', countdown: 'Countdown', worldclock: 'World clock', focus: 'Focus', links: 'Links', progress: 'Time progress',
@@ -549,7 +549,7 @@ window.__ModuleLoader__.load({
 .wb-page{height:100%;overflow:auto;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-size:13px}
 .wb-inner{max-width:1120px;margin:0 auto;padding:0 24px 32px;box-sizing:border-box}
 .wb-error{color:var(--dsw-alias-state-error-primary);font-size:12px;margin-bottom:8px}
-.wb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:80px;grid-auto-flow:row dense;gap:16px}
+.wb-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:80px;grid-auto-flow:row dense;gap:16px}
 .wb-card{grid-column:span var(--c);grid-row:span var(--r);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);border-radius:12px;padding:16px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;box-sizing:border-box}
 .wb-card[data-banner]{background:none;border-color:transparent;padding:0 4px;overflow:visible}
 .wb-card>header{display:flex;align-items:center;gap:8px;margin:-2px 0 10px;min-height:24px}
@@ -655,7 +655,7 @@ window.__ModuleLoader__.load({
 .wb-tools select{height:24px;border:0;background:none;color:var(--dsw-alias-label-primary);font:inherit;font-size:12px;outline:none;cursor:pointer}
 .wb-tools button{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:var(--dsw-alias-label-secondary)}
 .wb-tools button:hover{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}
-.wb-addtile{grid-column:span 1;grid-row:span 2;border:1.5px dashed var(--dsw-alias-border-l2);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--dsw-alias-label-secondary)}
+.wb-addtile{grid-column:span 2;grid-row:span 2;border:1.5px dashed var(--dsw-alias-border-l2);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--dsw-alias-label-secondary)}
 .wb-addtile:hover{border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-brand-primary)}
 .wb-cta{color:var(--dsw-alias-brand-primary)}
 
@@ -998,7 +998,7 @@ select.wb-input{appearance:none;-webkit-appearance:none;padding-right:34px;curso
 .wb-vthumb img,.wb-vtile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .wb-vthumb i{position:absolute;right:4px;bottom:4px;padding:0 4px;border-radius:4px;background:rgba(0,0,0,.72);color:#fff;font-size:10px;line-height:16px;font-style:normal}
 
-@media (max-width:900px){.wb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wb-card[data-c="4"]{grid-column:span 2}.wb-today .wb-tquote{display:none}}
+@media (max-width:900px){.wb-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wb-card[data-c="8"]{grid-column:span 2}.wb-today .wb-tquote{display:none}}
 @media (max-width:600px){.wb-grid{grid-template-columns:minmax(0,1fr)}.wb-card{grid-column:auto!important}}
 .wb-cw{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;margin:0 -4px -4px}
 .wb-cwframe{flex:1;width:100%;min-height:0;border:0;display:block;background:transparent}
@@ -2431,7 +2431,7 @@ html:hover::-webkit-scrollbar-thumb,html:hover ::-webkit-scrollbar-thumb{backgro
             const {id, label} = entry.options;
             const manifest = entry.component?.workboard ?? {};
             const declared = (Array.isArray(manifest.sizes) ? manifest.sizes : []).filter(s => SIZES[s]);
-            const sizes = declared.length ? Object.keys(SIZES).filter(s => declared.includes(s)) : ['m'];
+            const sizes = declared.length ? Object.keys(SIZES).filter(s => declared.includes(s) || s === '8x4') : ['m', '8x4'];
             return {
               id: id ?? '',
               label: () => resolveText(label) || id,
